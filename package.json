@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-family-cards",
   "version": "0.1.0",
-  "description": "DeepSeek Harness client plugin: rich toolview cards for the 121212165 family plugins (quota/pinboard/cost-ledger/cache-guard/relay-quota/transcript-search/fact-vault/deep-scan/eco-scan/task-forge).",
+  "description": "DeepSeek Harness client plugin: generic rich toolview cards for family tool calls.",
   "type": "module",
   "main": "./index.js",
   "exports": {
@@ -31,7 +31,7 @@
     },
     "catalog": {
       "category": "编排与界面",
-      "blurb": "家族 11 个工具的 web UI 卡片渲染器（补官方 Client 不消费 presentCall 的缺口）",
+      "blurb": "家族工具的 web UI 卡片渲染器（覆盖家族目录声明的工具调用）",
       "entries": "自动渲染"
     }
   },
