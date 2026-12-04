@@ -2,7 +2,7 @@
 
 <div align="center">
 
-**给家族 11 个工具的 web UI 工具卡片渲染器** —— 官方内置 Web Client 不消费 `presentCall`/`presentResult`（adding-a-tool cookbook 原话），本插件按工具名在 `tool.call.toolview` slot 注册渲染器补上这一层
+**给家族工具提供 web UI 工具卡片渲染** —— 官方内置 Web Client 不消费 `presentCall`/`presentResult`（adding-a-tool cookbook 原话），本插件按工具名在 `tool.call.toolview` slot 注册渲染器补上这一层
 
 [![GitHub stars](https://img.shields.io/github/stars/121212165/dsh-plugin-family-cards?style=social)](https://github.com/121212165/dsh-plugin-family-cards/stargazers) [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -10,13 +10,13 @@
 
 </div>
 
-> 🧩 **dsh 插件家族**（22 件）：总目录 **[dsh-plugin-family](https://github.com/121212165/dsh-plugin-family)** ｜ 明星插件：**[ide-hub](https://github.com/121212165/dsh-plugin-ide-hub)** 跨 IDE 统一管理 · **[task-forge](https://github.com/121212165/dsh-plugin-task-forge)** 跨窗口无损交接 · **[quota](https://github.com/121212165/dsh-plugin-quota)** 实时用量仪表
+> 🧩 **dsh 插件家族**：总目录 **[dsh-plugin-family](https://github.com/121212165/dsh-plugin-family)** ｜ 明星插件：**[ide-hub](https://github.com/121212165/dsh-plugin-ide-hub)** 跨 IDE 统一管理 · **[task-forge](https://github.com/121212165/dsh-plugin-task-forge)** 跨窗口无损交接 · **[quota](https://github.com/121212165/dsh-plugin-quota)** 实时用量仪表
 
 ## 它做什么
 
 dsh 的工具卡片有官方 presentation hooks（`presentCall`/`presentResult`），但**内置 Web Client 不消费它们**——Client 插件要在 `tool.call.toolview` slot 按工具名注册渲染器。本插件就是这个渲染器：
 
-- 覆盖 11 个家族工具：`quota_meter` / `pin_add` / `fact_search` / `fact_find` / `ledger_query` / `cache_status` / `quota_check` / `transcript_search` / `deep_scan` / `eco_scan` / `forge_write`；
+- 覆盖家族目录声明的工具调用：`quota_meter` / `pin_add` / `fact_search` / `fact_find` / `ledger_query` / `cache_status` / `quota_check` / `transcript_search` / `deep_scan` / `eco_scan` / `forge_write` / `prompt_review` / `prompt_rewrite` / `local_deep_search` / `forge_new` / `forge_check`；
 - 每张卡：标题 + 状态（running / ok / error）+ 参数预览 + 可滚动结果文本；
 - 样式只用 `--dsw-alias-*` tokens，不 require 任何 client 包。
 
@@ -33,7 +33,7 @@ dsh 的工具卡片有官方 presentation hooks（`presentCall`/`presentResult`�
 
 ## 验证状态
 
-`npm run check` 包含语法检查和 3 项回归：与官方 session_search 共存、运行中/完成卡片、错误结果及损坏参数。SDK 0.2.2 已占用 session_search，归档搜索卡片改为 transcript_search，需与更新后的 transcript-search 配套使用。真实 web 工具调用后的卡片渲染仍待验，单元测试不替代浏览器证据。
+`npm run check` 包含语法检查、卡片状态/错误回归，以及在设置 `DSH_FAMILY_CATALOG` 时对照 canonical catalog 检查工具覆盖。SDK 0.2.2 已占用 session_search，归档搜索卡片改为 transcript_search，需与更新后的 transcript-search 配套使用。真实 web 工具调用后的卡片渲染仍待验，单元测试不替代浏览器证据。
 
 ## License
 
